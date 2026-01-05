@@ -7,14 +7,10 @@ import pandas as pd
 import requests
 from PIL import Image
 from io import BytesIO
-import os
 
 app = FastAPI()
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "model", "model/crop_disease_model.h5")
-
-model = tf.keras.models.load_model(MODEL_PATH)
+model = tf.keras.models.load_model("model/crop_disease_model.h5")
 disease_info = pd.read_csv("data/disease_info.csv")
 
 class PredictRequest(BaseModel):
